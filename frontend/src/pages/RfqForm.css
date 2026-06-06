@@ -1,0 +1,364 @@
+.rfq-form-container {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  animation: fadeIn 0.4s ease;
+  text-align: left;
+}
+
+.rfq-header h1 {
+  margin: 0 0 8px;
+  font-size: 32px;
+  color: var(--text-h);
+}
+
+.rfq-header p {
+  margin: 0;
+  color: var(--text);
+}
+
+/* Steps Indicator */
+.rfq-steps-indicator {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--code-bg);
+  border: 1px solid var(--border);
+  padding: 16px;
+  border-radius: 12px;
+  gap: 16px;
+  max-width: 600px;
+  margin: 0 auto;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.step-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--text);
+  font-size: 13.5px;
+  font-weight: 600;
+}
+
+.step-item.active {
+  color: var(--accent);
+}
+
+.step-circle {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: var(--border);
+  color: var(--text-h);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.step-item.active .step-circle {
+  background: var(--accent);
+  color: white;
+}
+
+.step-line {
+  flex: 1;
+  height: 2px;
+  background: var(--border);
+  max-width: 80px;
+}
+
+.step-line.active {
+  background: var(--accent-border);
+}
+
+/* Grid layout */
+.rfq-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 32px;
+}
+
+.rfq-panel {
+  background: var(--code-bg);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 32px;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+/* Info Form */
+.rfq-info-form {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.rfq-info-form input[type="text"],
+.rfq-info-form input[type="date"],
+.rfq-info-form textarea {
+  width: 100%;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 10px 14px;
+  color: var(--text-h);
+  font-size: 15px;
+  font-family: var(--sans);
+  outline: none;
+  box-sizing: border-box;
+}
+
+.rfq-info-form textarea {
+  resize: vertical;
+}
+
+.rfq-info-form input:focus,
+.rfq-info-form textarea:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-bg);
+}
+
+/* Sub Sections (Right side) */
+.rfq-sub-section {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 24px;
+}
+
+.rfq-sub-section:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.rfq-sub-section h3 {
+  margin: 0;
+  font-size: 16px;
+  color: var(--text-h);
+  font-weight: 700;
+}
+
+/* Table items */
+.rfq-items-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.rfq-items-table th {
+  font-size: 12px;
+  text-transform: uppercase;
+  color: var(--text);
+  padding: 8px;
+  border-bottom: 2px solid var(--border);
+}
+
+.rfq-items-table td {
+  padding: 10px 8px;
+  border-bottom: 1px solid var(--border);
+  font-size: 14px;
+  color: var(--text-h);
+}
+
+.rfq-items-table tr:last-child td {
+  border-bottom: none;
+}
+
+.icon-delete-btn {
+  background: transparent;
+  border: none;
+  color: #ef4444;
+  cursor: pointer;
+  font-size: 16px;
+  padding: 4px;
+  display: inline-flex;
+  align-items: center;
+}
+
+/* Quick add form */
+.quick-add-item-form {
+  display: flex;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.quick-add-item-form input,
+.quick-add-item-form select {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 8px;
+  color: var(--text-h);
+  font-size: 13.5px;
+  outline: none;
+}
+
+.quick-add-item-form input[type="text"] {
+  flex: 1;
+}
+
+.unit-dropdown {
+  min-width: 90px;
+  max-width: 120px;
+}
+
+.unit-dropdown .dropdown-trigger-btn {
+  padding: 8px 12px;
+  font-size: 13.5px;
+  border-radius: 6px;
+  background: var(--bg);
+}
+
+
+.add-item-icon-btn {
+  background: var(--accent);
+  color: white;
+  border: none;
+  border-radius: 6px;
+  padding: 8px 12px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Assigned vendors list */
+.assigned-vendors-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.assigned-vendor-tag {
+  background: var(--accent-bg);
+  border: 1px solid var(--accent-border);
+  color: var(--accent);
+  padding: 6px 12px;
+  border-radius: 20px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.tag-remove-btn {
+  background: transparent;
+  border: none;
+  color: var(--accent);
+  cursor: pointer;
+  font-weight: bold;
+  font-size: 14px;
+  padding: 0;
+  display: flex;
+  align-items: center;
+}
+
+.assign-vendor-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.assign-btn {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  color: var(--text-h);
+  padding: 10px 16px;
+  border-radius: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.assign-btn:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+/* Drag Drop Zone */
+.drag-drop-zone {
+  border: 2px dashed var(--border);
+  background: var(--bg);
+  border-radius: 12px;
+  padding: 24px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  color: var(--text);
+  font-size: 13.5px;
+  cursor: pointer;
+  transition: border-color 0.2s;
+}
+
+.drag-drop-zone:hover {
+  border-color: var(--accent);
+}
+
+.upload-icon {
+  font-size: 28px;
+  color: var(--accent);
+}
+
+.uploaded-files-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.file-badge {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #10b981;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+/* Actions Footer */
+.rfq-actions-footer {
+  display: flex;
+  gap: 16px;
+  margin-top: 16px;
+  border-top: 1px solid var(--border);
+  padding-top: 24px;
+}
+
+.rfq-submit-btn {
+  border-radius: 12px;
+  padding: 12px 24px;
+  font-weight: 700;
+  font-size: 15px;
+  cursor: pointer;
+  transition: opacity 0.2s;
+}
+
+.rfq-submit-btn.primary {
+  background: var(--accent);
+  color: white;
+  border: none;
+}
+
+.rfq-submit-btn.secondary {
+  background: var(--social-bg);
+  color: var(--text-h);
+  border: 1px solid var(--border);
+}
+
+.rfq-submit-btn:hover {
+  opacity: 0.9;
+}
+
+@media (max-width: 992px) {
+  .rfq-grid {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+}

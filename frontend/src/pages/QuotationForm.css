@@ -1,0 +1,242 @@
+.quotation-form-container {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  animation: fadeIn 0.4s ease;
+  text-align: left;
+}
+
+.quote-header h1 {
+  margin: 0 0 8px;
+  font-size: 32px;
+  color: var(--text-h);
+}
+
+.quote-header p {
+  margin: 0;
+  color: var(--text);
+}
+
+/* Summary Card */
+.rfq-summary-card {
+  background: var(--accent-bg);
+  border: 1px solid var(--accent-border);
+  border-radius: 12px;
+  padding: 16px 20px;
+}
+
+.rfq-summary-card strong {
+  color: var(--accent);
+  font-size: 15px;
+}
+
+.rfq-summary-card p {
+  margin: 4px 0 0;
+  font-size: 14px;
+  color: var(--text-h);
+}
+
+/* Body Layout */
+.quotation-form-body {
+  display: grid;
+  grid-template-columns: 2.5fr 1.2fr;
+  gap: 32px;
+  align-items: start;
+}
+
+.form-main-content {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.quote-table-card {
+  background: var(--code-bg);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 24px;
+}
+
+.quote-table-card h3 {
+  margin: 0 0 20px;
+  font-size: 18px;
+  color: var(--text-h);
+}
+
+/* Table inputs */
+.quote-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.quote-table th {
+  padding: 12px;
+  color: var(--text);
+  font-size: 12.5px;
+  font-weight: 700;
+  text-transform: uppercase;
+  border-bottom: 2px solid var(--border);
+}
+
+.quote-table td {
+  padding: 12px;
+  border-bottom: 1px solid var(--border);
+  font-size: 14.5px;
+  color: var(--text-h);
+  vertical-align: middle;
+}
+
+.quote-table tr:last-child td {
+  border-bottom: none;
+}
+
+.table-input-field {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 8px 12px;
+  color: var(--text-h);
+  font-size: 14px;
+  font-family: inherit;
+  outline: none;
+  width: 120px;
+  box-sizing: border-box;
+}
+
+.table-input-field.narrow {
+  width: 80px;
+}
+
+.table-input-field:focus {
+  border-color: var(--accent);
+}
+
+/* Notes Taxes */
+.notes-taxes-grid {
+  background: var(--code-bg);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 24px;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 20px;
+}
+
+.notes-taxes-grid label {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text-h);
+  margin-bottom: 8px;
+}
+
+.notes-taxes-grid input,
+.notes-taxes-grid textarea {
+  width: 100%;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 10px 14px;
+  color: var(--text-h);
+  font-size: 14.5px;
+  font-family: inherit;
+  outline: none;
+  box-sizing: border-box;
+}
+
+.notes-taxes-grid input:focus,
+.notes-taxes-grid textarea:focus {
+  border-color: var(--accent);
+}
+
+/* Summary Panel */
+.quote-summary-panel {
+  background: var(--code-bg);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 24px;
+  position: sticky;
+  top: 90px;
+}
+
+.quote-summary-panel h3 {
+  margin: 0 0 20px;
+  font-size: 18px;
+  color: var(--text-h);
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 12px;
+}
+
+.summary-rows {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.summary-row-item {
+  display: flex;
+  justify-content: space-between;
+  font-size: 14.5px;
+  color: var(--text);
+}
+
+.summary-row-item .row-val {
+  color: var(--text-h);
+  font-weight: 600;
+}
+
+.grand-total-highlight {
+  border-top: 1px solid var(--border);
+  padding-top: 16px;
+  font-size: 18px;
+  color: var(--text-h);
+  font-weight: 700;
+}
+
+.grand-total-highlight .row-val {
+  color: var(--accent);
+  font-weight: 800;
+  font-size: 20px;
+}
+
+.action-buttons-group-vertical {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.submit-btn {
+  width: 100%;
+  padding: 12px;
+  border-radius: 8px;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.submit-btn.primary {
+  background: var(--accent);
+  color: white;
+  border: none;
+}
+
+.submit-btn.secondary {
+  background: var(--social-bg);
+  color: var(--text-h);
+  border: 1px solid var(--border);
+}
+
+.submit-btn:hover {
+  opacity: 0.9;
+}
+
+@media (max-width: 992px) {
+  .quotation-form-body {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+  .quote-summary-panel {
+    position: static;
+  }
+}
