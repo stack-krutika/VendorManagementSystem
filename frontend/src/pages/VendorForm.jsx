@@ -4,6 +4,7 @@ import { useNavigate, Link } from 'react-router-dom';
 import { FiArrowLeft, FiPlusCircle } from 'react-icons/fi';
 import { addVendor } from '../store/slices/vendorSlice';
 import './VendorForm.css';
+import Dropdown from '../components/Dropdown';
 
 const VendorForm = () => {
   const dispatch = useDispatch();
@@ -127,16 +128,12 @@ const VendorForm = () => {
 
             <div className="form-group">
               <label htmlFor="category">Category *</label>
-              <select
-                id="category"
+              <Dropdown
                 name="category"
                 value={formData.category}
                 onChange={handleChange}
-              >
-                {categories.map(cat => (
-                  <option key={cat} value={cat}>{cat}</option>
-                ))}
-              </select>
+                options={categories}
+              />
             </div>
 
             <div className="form-group">
@@ -169,30 +166,26 @@ const VendorForm = () => {
 
             <div className="form-group">
               <label htmlFor="paymentTerms">Payment Terms *</label>
-              <select
-                id="paymentTerms"
+              <Dropdown
                 name="paymentTerms"
                 value={formData.paymentTerms}
                 onChange={handleChange}
-              >
-                {paymentTermsOptions.map(term => (
-                  <option key={term} value={term}>{term}</option>
-                ))}
-              </select>
+                options={paymentTermsOptions}
+              />
             </div>
 
             <div className="form-group">
               <label htmlFor="status">Initial Status</label>
-              <select
-                id="status"
+              <Dropdown
                 name="status"
                 value={formData.status}
                 onChange={handleChange}
-              >
-                <option value="Active">Active</option>
-                <option value="Pending">Pending Review</option>
-                <option value="Suspended">Suspended</option>
-              </select>
+                options={[
+                  { value: 'Active', label: 'Active' },
+                  { value: 'Pending', label: 'Pending Review' },
+                  { value: 'Suspended', label: 'Suspended' }
+                ]}
+              />
             </div>
 
             <div className="form-group full-width">

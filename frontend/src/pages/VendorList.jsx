@@ -9,6 +9,7 @@ import {
   setFilterStatus 
 } from '../store/slices/vendorSlice';
 import './VendorList.css';
+import Dropdown from '../components/Dropdown';
 
 const VendorList = () => {
   const dispatch = useDispatch();
@@ -22,6 +23,16 @@ const VendorList = () => {
   // Categories list dynamically derived + 'All'
   const categories = ['All', ...new Set(vendors.map(v => v.category))];
   const statuses = ['All', 'Active', 'Pending', 'Suspended'];
+
+  const categoryOptions = categories.map(cat => ({
+    value: cat,
+    label: cat === 'All' ? 'All Categories' : `${cat} Category`
+  }));
+
+  const statusOptions = statuses.map(status => ({
+    value: status,
+    label: status === 'All' ? 'All Statuses' : `${status} Status`
+  }));
 
   // Filter vendors
   const filteredVendors = vendors.filter((vendor) => {
@@ -76,29 +87,23 @@ const VendorList = () => {
         </div>
         
         <div className="select-filters">
-          <div className="filter-item">
-            <FiFilter className="filter-icon" />
-            <select
-              value={filterCategory}
-              onChange={(e) => dispatch(setFilterCategory(e.target.value))}
-            >
-              {categories.map(cat => (
-                <option key={cat} value={cat}>{cat} Category</option>
-              ))}
-            </select>
-          </div>
+          <Dropdown
+            name="filterCategory"
+            value={filterCategory}
+            onChange={(e) => dispatch(setFilterCategory(e.target.value))}
+            options={categoryOptions}
+            icon={<FiFilter />}
+            className="filter-dropdown"
+          />
 
-          <div className="filter-item">
-            <FiFilter className="filter-icon" />
-            <select
-              value={filterStatus}
-              onChange={(e) => dispatch(setFilterStatus(e.target.value))}
-            >
-              {statuses.map(status => (
-                <option key={status} value={status}>{status} Status</option>
-              ))}
-            </select>
-          </div>
+          <Dropdown
+            name="filterStatus"
+            value={filterStatus}
+            onChange={(e) => dispatch(setFilterStatus(e.target.value))}
+            options={statusOptions}
+            icon={<FiFilter />}
+            className="filter-dropdown"
+          />
         </div>
       </div>
 

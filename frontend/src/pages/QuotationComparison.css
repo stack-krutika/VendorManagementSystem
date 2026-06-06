@@ -1,0 +1,195 @@
+.comparison-container {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  animation: fadeIn 0.4s ease;
+  text-align: left;
+}
+
+.comparison-header h1 {
+  margin: 0 0 8px;
+  font-size: 32px;
+  color: var(--text-h);
+}
+
+.comparison-header p {
+  margin: 0;
+  color: var(--text);
+}
+
+/* Table Card */
+.comparison-card {
+  background: var(--code-bg);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 32px;
+  box-shadow: var(--shadow);
+  box-sizing: border-box;
+}
+
+.comparison-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: center;
+}
+
+.comparison-table th,
+.comparison-table td {
+  padding: 18px 16px;
+  border-bottom: 1px solid var(--border);
+  vertical-align: middle;
+}
+
+.comparison-table th {
+  font-size: 15px;
+  color: var(--text-h);
+  font-weight: 700;
+  background: var(--bg);
+}
+
+.comparison-table tr:last-child td {
+  border-bottom: none;
+}
+
+.comparison-table td:first-child,
+.comparison-table th:first-child {
+  text-align: left;
+  background: var(--code-bg);
+  width: 240px;
+}
+
+/* Criteria Labels */
+.criteria-label-cell {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--text-h);
+}
+
+.criteria-icon {
+  color: var(--accent);
+  font-size: 16px;
+}
+
+.bold-val {
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--text-h);
+}
+
+/* Rating Pill */
+.rating-pill {
+  background: var(--social-bg);
+  color: var(--text-h);
+  font-size: 13px;
+  font-weight: 600;
+  padding: 4px 10px;
+  border-radius: 20px;
+}
+
+/* Highlight Lowest Vendor */
+.lowest-highlight-header {
+  background: rgba(16, 185, 129, 0.08) !important;
+  border-inline: 2px solid rgba(16, 185, 129, 0.3);
+  position: relative;
+}
+
+.lowest-badge-label {
+  background: #10b981;
+  color: white;
+  font-size: 12px;
+  font-weight: 700;
+  padding: 6px 12px;
+  border-radius: 20px;
+  display: inline-block;
+  box-shadow: 0 4px 10px rgba(16, 185, 129, 0.2);
+}
+
+.vendor-name-label {
+  font-weight: 700;
+  color: var(--text);
+}
+
+.lowest-highlight-cell {
+  background: rgba(16, 185, 129, 0.04) !important;
+  border-inline: 2px solid rgba(16, 185, 129, 0.3);
+}
+
+.lowest-highlight-cell.bold-val {
+  color: #10b981;
+}
+
+/* Action button in comparison grid */
+.select-vendor-btn {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  color: var(--text-h);
+  padding: 10px 20px;
+  font-size: 14px;
+  font-weight: 700;
+  border-radius: 8px;
+  cursor: pointer;
+  width: 100%;
+  max-width: 160px;
+  transition: all 0.2s ease;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  box-sizing: border-box;
+}
+
+.select-vendor-btn:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+  background: var(--accent-bg);
+}
+
+.select-vendor-btn.lowest-btn {
+  background: #10b981;
+  color: white;
+  border: 1px solid #10b981;
+  box-shadow: 0 4px 12px rgba(16, 185, 129, 0.15);
+}
+
+.select-vendor-btn.lowest-btn:hover {
+  opacity: 0.95;
+  transform: translateY(-1px);
+}
+
+.actions-row td {
+  padding-top: 24px;
+  padding-bottom: 8px;
+}
+
+.border-none {
+  border-bottom: none !important;
+}
+
+/* Legend block */
+.comparison-legend {
+  margin-top: 28px;
+  padding-top: 20px;
+  border-top: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--text);
+  font-size: 13.5px;
+  line-height: 140%;
+}
+
+.legend-marker {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #10b981;
+  flex-shrink: 0;
+  box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.2);
+}
+
+@media (max-width: 768px) {
+  .criteria-header-cell {
+    width: auto !important;
+  }
+}

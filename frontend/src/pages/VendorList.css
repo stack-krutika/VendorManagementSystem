@@ -89,28 +89,8 @@
   flex-wrap: wrap;
 }
 
-.filter-item {
-  display: flex;
-  align-items: center;
-  background: var(--bg);
-  border: 1px solid var(--border);
-  border-radius: 8px;
-  padding: 8px 12px;
-  gap: 8px;
-}
-
-.filter-icon {
-  color: var(--text);
-  font-size: 14px;
-}
-
-.filter-item select {
-  border: none;
-  background: transparent;
-  color: var(--text-h);
-  font-size: 14px;
-  outline: none;
-  cursor: pointer;
+.filter-dropdown {
+  min-width: 170px;
 }
 
 /* Table Design */
@@ -231,9 +211,8 @@
 }
 
 .actions-cell {
-  display: flex;
-  justify-content: flex-end;
-  gap: 8px;
+  text-align: right;
+  white-space: nowrap;
 }
 
 .action-btn {
@@ -247,6 +226,8 @@
   align-items: center;
   justify-content: center;
   transition: all 0.2s;
+  margin-left: 8px;
+  vertical-align: middle;
 }
 
 .action-btn.view:hover {
@@ -281,8 +262,7 @@
     justify-content: space-between;
   }
 
-  .filter-item {
+  .filter-dropdown {
     flex: 1;
-    justify-content: center;
   }
 }
