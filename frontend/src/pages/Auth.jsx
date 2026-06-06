@@ -182,7 +182,7 @@ const Auth = () => {
                   <FiCheckCircle />
                 </div>
               </div>
-              <h3>VendorBridge ERP</h3>
+              <h3>MKD Vendor Portal</h3>
               <p className="photo-caption">Log in to enter the system</p>
             </div>
 
