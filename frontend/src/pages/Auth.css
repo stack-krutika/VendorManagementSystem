@@ -54,8 +54,14 @@
   transition: max-width 0.3s ease;
 }
 
+:root.dark-theme .auth-card {
+  background: rgba(22, 23, 29, 0.75);
+  border-color: rgba(255, 255, 255, 0.06);
+  box-shadow: 0 20px 40px -10px rgba(0, 0, 0, 0.3);
+}
+
 @media (prefers-color-scheme: dark) {
-  .auth-card {
+  :root:not(.light-theme) .auth-card {
     background: rgba(22, 23, 29, 0.75);
     border-color: rgba(255, 255, 255, 0.06);
     box-shadow: 0 20px 40px -10px rgba(0, 0, 0, 0.3);
@@ -372,3 +378,57 @@
   object-fit: cover;
   border-radius: 50%;
 }
+
+.auth-theme-toggle-btn {
+  position: absolute;
+  top: 24px;
+  right: 24px;
+  background: var(--code-bg);
+  border: 1px solid var(--border);
+  color: var(--text-h);
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  font-size: 18px;
+  z-index: 10;
+  box-shadow: var(--shadow);
+  outline: none;
+}
+
+.auth-theme-toggle-btn:hover {
+  background: var(--social-bg);
+  border-color: var(--accent);
+  color: var(--accent);
+  transform: translateY(-1px);
+}
+
+.password-toggle-btn {
+  position: absolute;
+  right: 14px;
+  background: transparent;
+  border: none;
+  color: var(--text);
+  font-size: 16px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  transition: color 0.2s ease;
+  z-index: 5;
+}
+
+.password-toggle-btn:hover {
+  color: var(--accent);
+}
+
+/* Add padding to the right for input fields that have the password toggle */
+.input-field-group:has(.password-toggle-btn) input {
+  padding-right: 42px;
+}
+

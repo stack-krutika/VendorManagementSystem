@@ -1,22 +1,43 @@
-import React from 'react';
+import React, { useState, useEffect } from 'react';
 import { NavLink, Outlet, useNavigate } from 'react-router-dom';
 import { useSelector, useDispatch } from 'react-redux';
 import { 
   FiLayout, FiUsers, FiUserPlus, FiAward, FiLogOut, 
   FiFileText, FiGitPullRequest, FiFolderPlus, 
   FiCheckSquare, FiBarChart2, FiSliders,
-  FiUser, FiActivity, FiFolder
+  FiUser, FiActivity, FiFolder, FiSun, FiMoon
 } from 'react-icons/fi';
-import { logout } from '../store/slices/authSlice';
+import { logoutUser } from '../store/slices/authSlice';
 import './Layout.css';
 
 const Layout = () => {
   const dispatch = useDispatch();
   const navigate = useNavigate();
   const { currentUser } = useSelector((state) => state.auth);
+  const [theme, setTheme] = useState(() => {
+    const savedTheme = localStorage.getItem('theme');
+    if (savedTheme) return savedTheme;
+    return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+  });
+
+  useEffect(() => {
+    const root = document.documentElement;
+    if (theme === 'dark') {
+      root.classList.add('dark-theme');
+      root.classList.remove('light-theme');
+    } else {
+      root.classList.add('light-theme');
+      root.classList.remove('dark-theme');
+    }
+    localStorage.setItem('theme', theme);
+  }, [theme]);
+
+  const toggleTheme = () => {
+    setTheme(prev => prev === 'dark' ? 'light' : 'dark');
+  };
 
   const handleLogout = () => {
-    dispatch(logout());
+    dispatch(logoutUser());
     navigate('/login');
   };
 
@@ -84,7 +105,7 @@ const Layout = () => {
               key={link.to}
               to={link.to} 
               className={({ isActive }) => `nav-item ${isActive ? 'active' : ''}`}
-              end={link.to === '/'}
+              end={link.to === '/' || link.to === '/vendors'}
             >
               <span className="nav-icon">{link.icon}</span>
               <span>{link.label}</span>
@@ -118,6 +139,9 @@ const Layout = () => {
             <h2>Procurement & Vendor ERP</h2>
           </div>
           <div className="header-actions">
+            <button onClick={toggleTheme} className="theme-toggle-btn" title="Toggle theme">
+              {theme === 'dark' ? <FiSun /> : <FiMoon />}
+            </button>
             <span className="user-role-header-badge">{currentUser.role} View</span>
             <span className="status-badge live">ERP Session Online</span>
           </div>

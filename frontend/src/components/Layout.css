@@ -191,6 +191,35 @@
   font-size: 20px;
 }
 
+.header-actions {
+  display: flex;
+  align-items: center;
+}
+
+.theme-toggle-btn {
+  background: var(--code-bg);
+  border: 1px solid var(--border);
+  color: var(--text-h);
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  font-size: 15px;
+  margin-right: 12px;
+  outline: none;
+}
+
+.theme-toggle-btn:hover {
+  background: var(--social-bg);
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+
 .user-role-header-badge {
   font-size: 12px;
   font-weight: 600;

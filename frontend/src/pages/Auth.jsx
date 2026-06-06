@@ -1,8 +1,8 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { useNavigate } from 'react-router-dom';
-import { login, register, clearError } from '../store/slices/authSlice';
-import { FiUser, FiLock, FiMail, FiPhone, FiGlobe, FiInfo, FiCamera, FiCheckCircle } from 'react-icons/fi';
+import { loginUser, registerUser, clearError } from '../store/slices/authSlice';
+import { FiUser, FiLock, FiMail, FiPhone, FiGlobe, FiInfo, FiCamera, FiCheckCircle, FiSun, FiMoon, FiEye, FiEyeOff } from 'react-icons/fi';
 import './Auth.css';
 import Dropdown from '../components/Dropdown';
 
@@ -12,7 +12,32 @@ const Auth = () => {
   const fileInputRef = useRef(null);
   const [avatarImage, setAvatarImage] = useState(null);
   
-  const { isAuthenticated, authError } = useSelector((state) => state.auth);
+  const [theme, setTheme] = useState(() => {
+    const savedTheme = localStorage.getItem('theme');
+    if (savedTheme) return savedTheme;
+    return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+  });
+
+  useEffect(() => {
+    const root = document.documentElement;
+    if (theme === 'dark') {
+      root.classList.add('dark-theme');
+      root.classList.remove('light-theme');
+    } else {
+      root.classList.add('light-theme');
+      root.classList.remove('dark-theme');
+    }
+    localStorage.setItem('theme', theme);
+  }, [theme]);
+
+  const toggleTheme = () => {
+    setTheme(prev => prev === 'dark' ? 'light' : 'dark');
+  };
+
+  const { isAuthenticated, authError, isLoading } = useSelector((state) => state.auth);
+
+  const [showLoginPassword, setShowLoginPassword] = useState(false);
+  const [showRegisterPassword, setShowRegisterPassword] = useState(false);
 
   const handlePhotoChange = (e) => {
     const file = e.target.files[0];
@@ -43,8 +68,7 @@ const Auth = () => {
     phone: '',
     role: 'Procurement Officer',
     country: '',
-    additionalInfo: '',
-    password: 'password' // Default password for registered accounts
+    password: ''
   });
 
   const [errors, setErrors] = useState({});
@@ -80,7 +104,7 @@ const Auth = () => {
       alert('Please fill in both fields.');
       return;
     }
-    dispatch(login(loginForm));
+    dispatch(loginUser(loginForm));
   };
 
   const validateRegister = () => {
@@ -99,6 +123,12 @@ const Auth = () => {
       tempErrors.phone = 'Phone number is required.';
     }
 
+    if (!registerForm.password) {
+      tempErrors.password = 'Password is required.';
+    } else if (registerForm.password.length < 8) {
+      tempErrors.password = 'Password must be at least 8 characters.';
+    }
+
     setErrors(tempErrors);
     return Object.keys(tempErrors).length === 0;
   };
@@ -107,22 +137,17 @@ const Auth = () => {
     e.preventDefault();
     if (!validateRegister()) return;
 
-    dispatch(register({
+    dispatch(registerUser({
       ...registerForm,
-      username: registerForm.email.split('@')[0],
       avatarUrl: avatarImage
     }));
-    alert('Account registered successfully!');
-  };
-
-  // Autocomplete test user account helper
-  const handleQuickLogin = (user, pass) => {
-    setLoginForm({ username: user, password: pass });
-    dispatch(login({ username: user, password: pass }));
   };
 
   return (
     <div className="auth-page-container">
+      <button onClick={toggleTheme} className="auth-theme-toggle-btn" title="Toggle theme">
+        {theme === 'dark' ? <FiSun /> : <FiMoon />}
+      </button>
       <div className="auth-glass-shape shape1"></div>
       <div className="auth-glass-shape shape2"></div>
       
@@ -177,36 +202,27 @@ const Auth = () => {
               <div className="input-field-group">
                 <FiLock className="field-icon" />
                 <input 
-                  type="password" 
+                  type={showLoginPassword ? 'text' : 'password'} 
                   name="password" 
                   placeholder="Password" 
                   value={loginForm.password}
                   onChange={handleLoginChange}
                   required
                 />
+                <button
+                  type="button"
+                  className="password-toggle-btn"
+                  onClick={() => setShowLoginPassword(prev => !prev)}
+                  title={showLoginPassword ? "Hide password" : "Show password"}
+                >
+                  {showLoginPassword ? <FiEyeOff /> : <FiEye />}
+                </button>
               </div>
 
-              <button type="submit" className="auth-submit-btn">Login Button</button>
+              <button type="submit" className="auth-submit-btn" disabled={isLoading}>
+                {isLoading ? 'Logging in...' : 'Login'}
+              </button>
             </form>
-
-            <div className="quick-test-section">
-              <h4>Demo Testing Accounts</h4>
-              <p className="quick-test-desc">Click any role to log in instantly:</p>
-              <div className="quick-test-badges">
-                <button onClick={() => handleQuickLogin('admin', 'password')} className="demo-badge admin">
-                  Admin
-                </button>
-                <button onClick={() => handleQuickLogin('officer', 'password')} className="demo-badge officer">
-                  Procurement
-                </button>
-                <button onClick={() => handleQuickLogin('vendor', 'password')} className="demo-badge vendor">
-                  Vendor
-                </button>
-                <button onClick={() => handleQuickLogin('approver', 'password')} className="demo-badge approver">
-                  Manager
-                </button>
-              </div>
-            </div>
           </div>
         ) : (
           <div className="auth-form-wrapper register-screen-animated">
@@ -314,17 +330,30 @@ const Auth = () => {
                 </div>
 
                 <div className="input-field-group full-width-span">
-                  <textarea 
-                    name="additionalInfo" 
-                    placeholder="Additional Information...." 
-                    value={registerForm.additionalInfo}
+                  <FiLock className="field-icon" />
+                  <input 
+                    type={showRegisterPassword ? 'text' : 'password'} 
+                    name="password" 
+                    placeholder="Password (minimum 8 characters)" 
+                    value={registerForm.password}
                     onChange={handleRegisterChange}
-                    rows="3"
+                    className={errors.password ? 'error-border' : ''}
                   />
+                  <button
+                    type="button"
+                    className="password-toggle-btn"
+                    onClick={() => setShowRegisterPassword(prev => !prev)}
+                    title={showRegisterPassword ? "Hide password" : "Show password"}
+                  >
+                    {showRegisterPassword ? <FiEyeOff /> : <FiEye />}
+                  </button>
+                  {errors.password && <span className="reg-error">{errors.password}</span>}
                 </div>
               </div>
 
-              <button type="submit" className="auth-submit-btn">Register</button>
+              <button type="submit" className="auth-submit-btn" disabled={isLoading}>
+                {isLoading ? 'Registering...' : 'Register'}
+              </button>
             </form>
           </div>
         )}

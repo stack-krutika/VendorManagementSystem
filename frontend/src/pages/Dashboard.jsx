@@ -1,16 +1,14 @@
 import React, { useState } from 'react';
-import { useSelector, useDispatch } from 'react-redux';
+import { useSelector } from 'react-redux';
 import { Link, useNavigate } from 'react-router-dom';
-import { switchRole } from '../store/slices/authSlice';
 import { 
   FiFileText, FiFolder, FiCheckSquare, FiAlertCircle, 
   FiPlus, FiSliders, FiClock, FiActivity, FiBriefcase,
-  FiTrendingUp, FiCheck, FiX, FiShield, FiUser, FiArrowRight
+  FiTrendingUp, FiCheck, FiX, FiUser, FiArrowRight
 } from 'react-icons/fi';
 import './Dashboard.css';
 
 const Dashboard = () => {
-  const dispatch = useDispatch();
   const navigate = useNavigate();
   const { currentUser } = useSelector((state) => state.auth);
 
@@ -42,10 +40,6 @@ const Dashboard = () => {
 
   if (!currentUser) return null;
 
-  const handleRoleSwitch = (newRole) => {
-    dispatch(switchRole(newRole));
-  };
-
   const handleApprove = (id, title) => {
     setApprovals(prev => prev.filter(item => item.id !== id));
     alert(`${title} has been APPROVED successfully!`);
@@ -75,27 +69,7 @@ const Dashboard = () => {
 
   return (
     <div className="dashboard-container">
-      {/* Role Switcher Toolbar */}
-      <div className="role-switcher-banner">
-        <div className="banner-info">
-          <FiShield className="shield-icon" />
-          <div>
-            <strong>Simulate ERP Roles</strong>
-            <p>Switch between system roles to preview their respective widgets, permissions, and sidebars.</p>
-          </div>
-        </div>
-        <div className="switcher-btn-group">
-          {['Procurement Officer', 'Vendor', 'Manager / Approver', 'Admin'].map((role) => (
-            <button
-              key={role}
-              onClick={() => handleRoleSwitch(role)}
-              className={`switcher-btn ${currentUser.role === role ? 'active' : ''}`}
-            >
-              {role.split(' ')[0]}
-            </button>
-          ))}
-        </div>
-      </div>
+
 
       <div className="dashboard-hero">
         <h1>Welcome back, {currentUser.firstName || currentUser.username}!</h1>

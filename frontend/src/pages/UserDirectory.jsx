@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { useSelector, useDispatch } from 'react-redux';
 import { FiUserPlus, FiUser, FiMail, FiPhone, FiGlobe, FiBriefcase } from 'react-icons/fi';
-import { register } from '../store/slices/authSlice';
+import { createUser } from '../store/slices/authSlice';
 import Dropdown from '../components/Dropdown';
 import './UserDirectory.css';
 
@@ -29,9 +29,8 @@ const UserDirectory = () => {
       return;
     }
 
-    dispatch(register({
+    dispatch(createUser({
       ...newInvite,
-      username: newInvite.email.split('@')[0],
       avatarUrl: ''
     }));
 
